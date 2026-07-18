@@ -1,11 +1,104 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-:root {
-  color-scheme: dark;
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    /* Color tokens - Light */
+    --color-bg: oklch(98% 0.002 260);
+    --color-surface: oklch(96% 0.003 260);
+    --color-border: oklch(88% 0.008 260);
+    --color-text: oklch(15% 0.015 260);
+    --color-text-muted: oklch(45% 0.015 260);
+    --color-accent: oklch(60% 0.22 270);
+    --color-accent-hover: oklch(54% 0.24 270);
+    --color-glow: oklch(60% 0.22 270 / 0.35);
+  }
+
+  .dark {
+    --color-bg: oklch(8% 0.012 260);
+    --color-surface: oklch(13% 0.015 260);
+    --color-border: oklch(22% 0.018 260);
+    --color-text: oklch(96% 0.005 260);
+    --color-text-muted: oklch(65% 0.012 260);
+    --color-accent: oklch(65% 0.22 270);
+    --color-accent-hover: oklch(70% 0.24 270);
+    --color-glow: oklch(65% 0.22 270 / 0.4);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Scroll-driven animations (native CSS 2025+) */
+  @supports (animation-timeline: scroll()) {
+    .scroll-reveal {
+      animation: fadeUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(2rem); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Variable font settings */
+  h1, h2, h3, h4 {
+    font-variation-settings: 'wght' 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #1f2937, #000000 60%);
+@layer utilities {
+  .glass {
+    background: oklch(from var(--color-surface) l c h / 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid oklch(from var(--color-border) l c h / 0.5);
+  }
+
+  .gradient-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, oklch(65% 0.22 270 / 0.25), transparent),
+      radial-gradient(ellipse 60% 80% at 80% 90%, oklch(65% 0.18 320 / 0.2), transparent),
+      radial-gradient(ellipse 70% 50% at 60% 40%, oklch(65% 0.2 200 / 0.15), transparent),
+      var(--color-bg);
+  }
+
+  .glow {
+    box-shadow: 0 0 40px var(--color-glow), 0 0 80px oklch(from var(--color-glow) l c h / 0.5);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-accent), oklch(70% 0.2 320));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .neo {
+    box-shadow:
+      6px 6px 12px oklch(from var(--color-bg) calc(l - 0.08) c h),
+      -6px -6px 12px oklch(from var(--color-bg) calc(l + 0.06) c h);
+  }
 }
